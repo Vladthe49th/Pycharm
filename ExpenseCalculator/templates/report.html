@@ -1,0 +1,21 @@
+<h1>Звіт</h1>
+
+<table border="1">
+    <tr>
+        <th>Сума</th>
+        <th>Категорія</th>
+        <th>Тип</th>
+        <th>Дата</th>
+    </tr>
+
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.amount }}</td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.type }}</td>
+        <td>{{ t.date.strftime("%Y-%m-%d") }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/">Назад</a>

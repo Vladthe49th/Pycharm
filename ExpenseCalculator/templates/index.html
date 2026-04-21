@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Калькулятор витрат</title>
+</head>
+<body>
+    <h1>Баланс: {{ balance }}</h1>
+
+    <form method="POST">
+        <input type="number" step="0.01" name="amount" required>
+        <input type="text" name="category" placeholder="Категорія" required>
+
+        <select name="type">
+            <option value="income">Дохід</option>
+            <option value="expense">Витрата</option>
+        </select>
+
+        <button type="submit">Додати</button>
+    </form>
+
+    <h2>Транзакції:</h2>
+    <table border="1">
+        <tr>
+            <th>Сума</th>
+            <th>Категорія</th>
+            <th>Тип</th>
+            <th>Дата</th>
+        </tr>
+
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.amount }}</td>
+            <td>{{ t.category }}</td>
+            <td>{{ t.type }}</td>
+            <td>{{ t.date.strftime("%Y-%m-%d %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/report/week">Звіт за тиждень</a>
+    <a href="/report/month">Звіт за місяць</a>
+</body>
+</html>
